@@ -1,4 +1,4 @@
-# ESP32 Bridge
+# ESP32 Middleware
 
 Este proyecto es un middleware o puente entre el ESP32 - Wokwi y Google Apps Script.
 

@@ -1,17 +1,39 @@
 const express = require( 'express' )
 const app = express()
 
+// CORS Middleware
 app.use( ( req, res, next ) => {
   res.header( 'Access-Control-Allow-Origin', '*' )
   res.header( 'Access-Control-Allow-Methods', 'GET, POST, OPTIONS' )
   res.header( 'Access-Control-Allow-Headers', 'Content-Type, client' )
 
   if ( req.method === 'OPTIONS' ) {
-    return res.sendStatus( 204 );
+    return res.sendStatus( 204 )
   }
-  next();
+  next()
 } )
+
+// Parse JSON Middleware
 app.use( express.json() )
+
+// Logger Middleware
+app.use( ( req, res, next ) => {
+  const fecha = new Date().toLocaleString( 'es-CO', { timeZone: 'America/Bogota' } )
+  console.log( '--- REQUEST RECEIVED ---' )
+  console.log( `[${fecha}] ${req.method} ${req.originalUrl}` )
+  console.log( 'Headers:', JSON.stringify( req.headers, null, 2 ) )
+
+  if ( Object.keys( req.query ).length > 0 ) {
+    console.log( 'Query Params:', JSON.stringify( req.query, null, 2 ) )
+  }
+
+  if ( req.body && Object.keys( req.body ).length > 0 ) {
+    console.table( req.body )
+  }
+  console.log( '-------------------------------' )
+
+  next()
+} )
 
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzLoJGUbVSXCtlCp2SaOA3IdPfLxdDdDtKjeLnLAlozkFjyO_gWcWEZvm8dVgesBuzj/exec"
 
