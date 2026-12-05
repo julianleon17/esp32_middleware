@@ -47,7 +47,7 @@ app.post( '/', async ( req, res ) => {
   try {
     const googleResponse = await fetch( GOOGLE_SCRIPT_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify( req.body ),
       redirect: 'follow',
     } )
